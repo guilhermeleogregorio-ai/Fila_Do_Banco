@@ -25,3 +25,13 @@ int enfileirar(t_queue *fila, char *nome){
     fila->quantidade++;
     return 1;
 }
+
+int desenfileirar(t_queue *fila, char *nome){
+    if(fila_vazia(fila)){
+        return 0;
+    }
+    strcpy(nome, fila->itens[fila->inicio]);
+    fila->inicio = (fila->inicio + 1) % MAX_FILA;
+    fila->quantidade--;
+    return 1;
+}
