@@ -30,6 +30,7 @@ int main(){
     craiar_fila(&geral);
     criar_fila(&prioridade);
     criar_fila(&atendidos);
+    int seguidos = 0;
 
     while(scanf(" %c", &comando) != 'f'){
         if(comando == 'g'){
@@ -38,6 +39,8 @@ int main(){
         } else if(comando == 'p'){
             scanf(" %s", nome);
             enfileirar(&prioridade, nome);
+        }else if(comando == 's'){
+            chamar_cliente(&geral, &prioridade, &atendidos, &seguidos);
         }
     }
     
