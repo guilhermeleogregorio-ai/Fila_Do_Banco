@@ -1,0 +1,23 @@
+// Trabalho Pratico 04 - Fila Do Banco
+#include <stdio.h>
+#include "queue.h"
+
+#define LIMITE_PRIORIDADE 3
+
+//Chama o proximo cliente e guarda n nime na fila de atendidos
+void chamar_cliente(t_queue *geral, t_queue *prioridade, t_queue *atendidos, int *seguidos){
+    char nome[TAM_NOME];
+    if(fila_vazia(geral) && fila_vazia(prioridade)){
+        return;
+    }
+
+    //Chama da geral se nao tem prioridade ou se ja sairam 3 prioridades seguidas
+    if(fila_vazia(prioridade) || (*seguidos >= LIMITE_PRIORIDADE && !fila_vazia(geral))){
+        desenfileirar(geral, nome);
+        *seguidos = 0;
+    }else{
+        desenfileirar(prioridade, nome);
+        (*seguidos)++;
+    }
+    enfileirar(atendidos, nome);
+}
