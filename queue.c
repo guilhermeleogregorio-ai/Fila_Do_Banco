@@ -15,3 +15,13 @@ int fila_vazia(t_queue *fila) {
 int fila_cheia(t_queue *fila) {
     return (fila->quantidade == MAX_FILA);
 }
+
+int enfileirar(t_queue *fila, char *nome){
+    if(fila_cheia(fila)) {
+        return 0; 
+    }
+    strcpy(fila->itens[fila->fim], nome);
+    fila->fim = (fila->fim +1) % MAX_FILA;
+    fila->quantidade++;
+    return 1;
+}
