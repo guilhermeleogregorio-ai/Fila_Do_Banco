@@ -22,6 +22,14 @@ void chamar_cliente(t_queue *geral, t_queue *prioridade, t_queue *atendidos, int
     enfileirar(atendidos, nome);
 }
 
+void imprimir_atendidos(t_queue *atendidos){
+    char nome[TAM_NOME];
+
+    while(desenfileirar(atendidos, nome)){
+        printf("%s\n", nome);
+    }
+}
+
 int main(){
     t_queue geral, prioridade, atendidos;
     char comando;
@@ -43,6 +51,6 @@ int main(){
             chamar_cliente(&geral, &prioridade, &atendidos, &seguidos);
         }
     }
-    
+    imprimir_atendidos(&atendidos);
     return 0;
 }
