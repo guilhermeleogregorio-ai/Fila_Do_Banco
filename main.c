@@ -35,7 +35,7 @@ int main(){
     char comando;
     char nome[TAM_NOME];
 
-    craiar_fila(&geral);
+    criar_fila(&geral);
     criar_fila(&prioridade);
     criar_fila(&atendidos);
     int seguidos = 0;
