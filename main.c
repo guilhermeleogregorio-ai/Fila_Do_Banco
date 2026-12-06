@@ -21,3 +21,25 @@ void chamar_cliente(t_queue *geral, t_queue *prioridade, t_queue *atendidos, int
     }
     enfileirar(atendidos, nome);
 }
+
+int main(){
+    t_queue geral, prioridade, atendidos;
+    char comando;
+    char nome[TAM_NOME];
+
+    craiar_fila(&geral);
+    criar_fila(&prioridade);
+    criar_fila(&atendidos);
+
+    while(scanf(" %c", &comando) != 'f'){
+        if(comando == 'g'){
+            scanf(" %s", nome);
+            enfileirar(&geral, nome);
+        } else if(comando == 'p'){
+            scanf(" %s", nome);
+            enfileirar(&prioridade, nome);
+        }
+    }
+    
+    return 0;
+}
